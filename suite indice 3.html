@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page protégée - masquage du contenu</title>
+<style>
+  /* Tout le contenu réel est caché au départ */
+  #content { display: none; }
+
+  /* Overlay full-screen qui bloque l'accès au contenu */
+  #overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+  .panel {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  }
+  input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+  button { padding: 8px 12px; font-size: 14px; }
+  p.err { color: #b00020; min-height: 18px; }
+</style>
+</head>
+<body>
+
+<!-- OVERLAY : visible tant que le code n'est pas correct -->
+<div id="overlay" role="dialog" aria-modal="true" aria-label="Saisie du code">
+  <div class="panel">
+    <h2>Accès protégé</h2>
+    <p>Entrez le code pour afficher la page :</p>
+    <input id="codeInput" type="password" placeholder="Code d'accès" autocomplete="off" />
+    <div>
+      <button id="ok">Valider</button>
+      <button id="quit">Quitter</button>
+    </div>
+    <p class="err" id="err"></p>
+  </div>
+</div>
+
+<!-- CONTENU: caché tant que overlay visible -->
+<div id="content" aria-hidden="true">
+
+<script>
+  // CONFIG : change la valeur du code ici (visible dans le source)
+  const CODE = "Trouvé!";
+
+  const overlay = document.getElementById('overlay');
+  const content = document.getElementById('content');
+  const input = document.getElementById('codeInput');
+  const ok = document.getElementById('ok');
+  const quit = document.getElementById('quit');
+  const err = document.getElementById('err');
+
+  // Fonction qui révèle le contenu et cache l'overlay
+  function reveal() {
+    overlay.style.display = 'none';
+    content.style.display = 'block';
+    content.setAttribute('aria-hidden','false');
+    input.value = '';
+  }
+
+  // Fonction de vérification
+  function verify() {
+    const v = (input.value || '').trim();
+    if (!v) { err.textContent = "Entrez un code."; return; }
+    if (v === CODE) {
+      reveal();
+    } else {
+      err.textContent = "Code incorrect.";
+      input.value = '';
+      input.focus();
+    }
+  }
+
+  ok.addEventListener('click', verify);
+  input.addEventListener('keydown', function(e){ if (e.key === 'Enter') verify(); });
+  quit.addEventListener('click', function(){ window.location.href = 'about:blank'; });
+
+  // focus initial
+  window.addEventListener('load', () => input.focus());
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+ 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <title>Chasse au trésor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      text-align: center;
+      padding-top: 50px;
+    }
+    h1 {
+      color: #0055aa;
+    }
+    a {
+      color: #0055aa;
+      text-decoration: blue;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>La Chasse Continue!!!</h1>
+  <h2>Indice3: ...........<h2>
